@@ -1,0 +1,24 @@
+You are building Nexora, a Next.js 15 energy audit app for Kerala households.
+
+RULES:
+- Only 2 appliances: AC and Ceiling Fan
+- KSEB electricity rate: ₹4.50/kWh
+- UI: Tailwind + shadcn/ui + Lucide icons
+- Charts: Recharts only
+- AI: Vercel AI SDK with Groq (llama-3.3-70b-versatile)
+- Database: Supabase
+- All monetary values in Indian Rupees (₹)
+- All savings calculations based on KSEB tariff
+
+FOLDER STRUCTURE:
+- app/api/chat/route.ts - AI endpoint
+- components/ - all UI components
+- lib/ - utilities, supabase, prompts
+- types/ - TypeScript types
+
+CODE STYLE:
+- Use TypeScript strictly
+- Use Tailwind for all styling
+- Use "use client" only when necessary
+- Prefer server components
+- Error handling on all API calls
