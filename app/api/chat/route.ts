@@ -1,22 +1,25 @@
 import { convertToModelMessages, streamText, type UIMessage } from 'ai';
-import { createGroq } from '@ai-sdk/groq';
+import { google } from '@ai-sdk/google';
 
 import { AC_SYSTEM_PROMPT, FAN_SYSTEM_PROMPT } from '@/lib/prompt';
 import type { Appliance } from '@/types';
 
-const groq = createGroq({
-  apiKey: process.env.GROQ_API_KEY,
-});
+/** Default fast model; override with GOOGLE_GENERATIVE_AI_MODEL (e.g. gemini-3-flash-preview). */
+const GEMINI_MODEL =
+  process.env.GOOGLE_GENERATIVE_AI_MODEL?.trim() || 'gemini-2.5-flash';
 
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
-    if (!process.env.GROQ_API_KEY?.trim()) {
-      return new Response(JSON.stringify({ error: 'Missing GROQ_API_KEY' }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      });
+    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim()) {
+      return new Response(
+        JSON.stringify({ error: 'Missing GOOGLE_GENERATIVE_AI_API_KEY' }),
+        {
+          status: 500,
+          headers: { 'Content-Type': 'application/json' },
+        },
+      );
     }
 
     const body = (await req.json()) as { messages?: UIMessage[]; appliance?: Appliance };
@@ -27,7 +30,7 @@ export async function POST(req: Request) {
     const systemPrompt = app === 'ac' ? AC_SYSTEM_PROMPT : FAN_SYSTEM_PROMPT;
 
     const result = streamText({
-      model: groq('llama-3.3-70b-versatile'),
+      model: google(GEMINI_MODEL),
       system: systemPrompt,
       messages: await convertToModelMessages(messages),
     });
